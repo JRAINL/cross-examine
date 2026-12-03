@@ -25,15 +25,25 @@
 ```bash
 # 通用位置（多数 agent 都读）
 mkdir -p ~/.agents/skills/cross-examine
-curl -fsSL https://raw.githubusercontent.com/<你的用户名>/cross-examine/main/skills/cross-examine/SKILL.md \
+curl -fsSL https://raw.githubusercontent.com/JRAINL/cross-examine/main/skills/cross-examine/SKILL.md \
   -o ~/.agents/skills/cross-examine/SKILL.md
 ```
 
 或者直接 clone 整个仓库，把 `skills/cross-examine/` 整个文件夹放进你的 skills 目录：
 
 ```bash
-git clone https://github.com/<你的用户名>/cross-examine.git
+git clone https://github.com/JRAINL/cross-examine.git
 cp -r cross-examine/skills/cross-examine ~/.agents/skills/
+```
+
+Windows PowerShell 版：
+
+```powershell
+$d = "$env:USERPROFILE\.agents\skills\cross-examine"
+New-Item -ItemType Directory -Path $d -Force | Out-Null
+Invoke-WebRequest -UseBasicParsing `
+  -Uri "https://raw.githubusercontent.com/JRAINL/cross-examine/main/skills/cross-examine/SKILL.md" `
+  -OutFile "$d\SKILL.md"
 ```
 
 各 agent 的 skills 目录：
@@ -43,6 +53,8 @@ cp -r cross-examine/skills/cross-examine ~/.agents/skills/
 | DeepSeek Harness / Codex / 多数遵循 `.agents` 约定的 agent | `~/.agents/skills/cross-examine/` |
 | WorkBuddy | `~/.workbuddy/skills/cross-examine/` |
 | Claude Code | `~/.claude/skills/cross-examine/` |
+
+本机已是这个布局，无需重复下载：`~/.agents/skills/cross-examine/` 与 `~/.workbuddy/skills/cross-examine/` 各有一份。
 
 没有弹窗工具的 agent 会自动降级成正文逐题提问，功能不减。
 
